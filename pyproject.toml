@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "egame"
+dynamic = ["version"]
+description = "Easy games in Python: a circle, a loop, and you have a game. No dependencies."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Ibrohim Xalilov" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["game", "games", "learning", "education", "beginners", "kids"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+    "Topic :: Games/Entertainment",
+]
+
+[tool.hatch.version]
+path = "src/egame/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "NOTICE"]

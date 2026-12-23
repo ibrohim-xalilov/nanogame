@@ -1,0 +1,67 @@
+<main id="main" class="home">
+<section class="hero">
+<div>
+<h1>Easy games in Python</h1>
+<p class="lead">A circle, a loop, and you have a game. This is the whole program, and that is it running.</p>
+<div class="program">{{code}}</div>
+<p class="go"><a class="button" href="/learn/">Make your first game</a> <code>pip install egame</code></p>
+</div>
+<div class="phone">{{running}}</div>
+</section>
+
+<section>
+<h2>{{count}} games and scenes to open up and change</h2>
+<p>Each one is a single file. Read it, copy it, change a number and see what happens.</p>
+{{games}}
+<p><a href="/examples/">All {{count}} examples</a></p>
+</section>
+
+<section>
+<h2>When something is wrong, it says what to do</h2>
+<p>Everybody makes mistakes while learning. egame knows the common ones, and answers in plain words.</p>
+<ul class="says-list">{{says}}</ul>
+<p><a href="/reference/mistakes/">More common mistakes</a></p>
+</section>
+
+<section>
+<h2>From a circle to a game of your own</h2>
+<p>Four lessons take you from the first circle to a game with monsters that look after themselves. Every step is a program that runs, with a picture of what you should see and something to try.</p>
+<ol class="path">
+<li><a href="/learn/scene/">Draw a scene</a></li>
+<li><a href="/learn/stars/">Catch the stars</a></li>
+<li><a href="/learn/jumper/">Jump over the spikes</a></li>
+<li><a href="/learn/monsters/">Monsters with a life of their own</a></li>
+</ol>
+</section>
+
+<section>
+<h2>Writing with an AI?</h2>
+<p>egame is new, so an AI may not know it yet. Give it this first: every name in egame and how to use it, in one text.</p>
+<pre class="ask" tabindex="0">Read {{base}}/llms-full.txt and write a game with egame:</pre>
+</section>
+
+<section>
+<h2>Questions</h2>
+<dl class="questions">
+<dt>What is egame?</dt>
+<dd>A Python library for small 2D games: shapes, emoji and pictures, touch, buttons and tilt, sounds and music, animation. It is made for people who are learning to program, and for anybody who wants to finish a small game today.</dd>
+<dt>Is it free?</dt>
+<dd>Yes. It is open source under the Apache License 2.0, and the games you make are yours.</dd>
+<dt>What do I need?</dt>
+<dd>A computer with Python 3.10 or newer and a browser. egame installs nothing else. The game opens in the browser, in a window shaped like a phone, and starts again each time you save the file.</dd>
+<dt>Do I have to know Python already?</dt>
+<dd>A little: variables, <code>if</code>, <code>for</code> and <code>while</code>. The lessons explain the rest, up to writing your own classes.</dd>
+<dt>How is it different from pygame?</dt>
+<dd>In pygame you draw every frame yourself and handle a list of events. In egame a thing stays on the screen until you remove it, and you only change it: <code>ball.x += 3</code>. egame has far fewer features. For a big game, or full control over drawing, pygame is the better choice.</dd>
+<dt>Does it work on a phone?</dt>
+<dd>On Android, yes: egame is built into <a href="https://void.xalilov.uz/">Void IDE</a>, an app for writing and running Python on the phone. Touch, tilt and vibration are real there.</dd>
+<dt>Can I send my game to a friend?</dt>
+<dd>Send the file. Your friend needs Python and egame to run it. There is no way yet to put a game on a web page.</dd>
+</dl>
+</section>
+
+<section class="last">
+<h2>Start with one circle</h2>
+<p><a class="button" href="/learn/">Make your first game</a> <a href="/reference/">Or look at the reference</a></p>
+</section>
+</main>

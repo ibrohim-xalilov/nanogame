@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>egame</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <h1>egame <span id="file"></span></h1>
+  <div class="row buttons">
+    <button id="restart" title="Run again (R)">↻ Run again</button>
+    <button id="stop" title="Stop the program">■ Stop</button>
+  </div>
+  <label class="check"><input type="checkbox" id="autoreload" checked> Run again when the file is saved</label>
+  <label class="check" title="A phone's corners hide the screen's corner pixels"><input type="checkbox" id="rounded"> Round screen corners (like a phone)</label>
+  <div id="status">Waiting for the game…</div>
+  <button id="sound" title="Browsers start silent: click to hear the game">🔇 Click anywhere for sound</button>
+
+  <h2>Tilt <small>drag, or hold W A S D</small></h2>
+  <div id="tiltpad"><div id="tiltdot"></div></div>
+  <div id="tiltval">x 0.00 · y 0.00</div>
+
+  <h2>Keys <small>arrows · Z = A · X = B</small></h2>
+  <h2>Console</h2>
+  <div id="hint" hidden></div>
+  <div id="error" hidden></div>
+  <pre id="console"></pre>
+</aside>
+
+<main>
+  <div id="phone">
+    <div id="screen">
+      <canvas id="canvas"></canvas>
+      <div id="empty" hidden>
+        <div class="wave">👋</div>
+        <b>Hello! The screen is empty.</b>
+        <span>Draw something — try:</span>
+        <code>circle(200, 300, 50, "#ffcc00")</code>
+      </div>
+      <button id="again" hidden title="Run again" aria-label="Run again">↻</button>
+
+    </div>
+    <div id="pult" hidden>
+      <div class="dpad">
+        <button data-k="up" class="up">▲</button>
+        <button data-k="left" class="left">◀</button>
+        <button data-k="right" class="right">▶</button>
+        <button data-k="down" class="down">▼</button>
+      </div>
+      <div class="ab">
+        <button data-k="b" class="b">B</button>
+        <button data-k="a" class="a">A</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
