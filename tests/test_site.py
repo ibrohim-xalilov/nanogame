@@ -51,7 +51,7 @@ class Site(unittest.TestCase):
         for where, _, names in os.walk(folder.name):
             for name in names:
                 path = os.path.join(where, name)
-                with open(path, encoding="utf-8") as f:
+                with open(path, encoding="utf-8", errors="replace") as f:
                     cls.files["/" + os.path.relpath(path, folder.name).replace(os.sep, "/")] = f.read()
         cls.pages = {k: Page(v) for k, v in cls.files.items() if k.endswith(".html")}
 
@@ -80,7 +80,7 @@ class Site(unittest.TestCase):
             return json.loads(re.search(r'ld\+json">(.*?)</script>', page, re.S)[1])
 
         for name, page in self.files.items():
-            if name.endswith(".html"):
+            if name.endswith(".html") and name != "/404.html":
                 with self.subTest(name):
                     self.assertEqual(data(page)["@context"], "https://schema.org")
                     self.assertNotIn("{{", page)

@@ -38,6 +38,11 @@ import lessons                              # noqa: E402
 from nanogame.__main__ import check            # noqa: E402
 
 BASE = "https://nanogame.xalilov.uz"
+GITHUB = "https://github.com/ibrohim-xalilov/nanogame"
+AUTHOR = {"@type": "Person", "@id": "https://xalilov.uz/#person", "name": "Ibrohim Khalilov",
+          "url": "https://xalilov.uz/en/"}
+# Files that go to the website as they are
+ASSETS = ["style.css", "copy.js", "home.js", "icon.svg", "favicon.ico", "apple-touch-icon.png", "og-image.png"]
 
 # The order of the menu. A page is about one name or more: names that differ only by a capital
 # letter share one, because /sound/ and /Sound/ are the same folder on Windows and macOS.
@@ -553,7 +558,7 @@ def frame_html(path, title, about, body, made, markdown="/llms-full.txt"):
         side.append("<h2>%s</h2><ul>%s</ul>" % (group, "".join(
             '<li><a href="/reference/%s/"%s>%s</a></li>' % (
                 x, ' aria-current="page"' if path == "/reference/%s/" % x else "", html.escape(made[x]["title"])) for x in slugs)))
-    data = {"@type": "TechArticle", "headline": title, "description": about,
+    data = {"@type": "TechArticle", "author": AUTHOR, "headline": title, "description": about,
             "url": BASE + path, "inLanguage": "en", "programmingLanguage": "Python",
             "about": {"@type": "SoftwareSourceCode", "name": "nanogame", "programmingLanguage": "Python"}}
     return shell(path, title, about, """<div class="page">
@@ -579,6 +584,14 @@ def shell(path, title, about, body, data, markdown="/llms-full.txt", kind="artic
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(about)s">
 <meta property="og:url" content="%(base)s%(path)s">
+<meta property="og:image" content="%(base)s/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ibrohim Khalilov">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <script src="/%(script)s" defer></script>
 %(data)s
@@ -588,10 +601,10 @@ def shell(path, title, about, body, data, markdown="/llms-full.txt", kind="artic
 <header><a class="logo" href="/">nanogame</a> <span>easy games in Python</span>
 <nav aria-label="Site"><a href="/learn/">Learn</a> <a href="/examples/">Examples</a> <a href="/reference/">Reference</a></nav></header>
 %(body)s
-<footer>nanogame %(version)s · Apache License 2.0 · <a href="%(markdown)s">this page as text</a> · <a href="/llms-full.txt">everything as text, for AI</a></footer>
+<footer>nanogame %(version)s, made by <a href="https://xalilov.uz/en/">Ibrohim Khalilov</a> · <a href="%(github)s">GitHub</a> · <a href="https://pypi.org/project/nanogame/">PyPI</a> · Apache License 2.0<br><a href="%(markdown)s">this page as text</a> · <a href="/llms-full.txt">everything as text, for AI</a></footer>
 </body>
 </html>
-""" % {"title": html.escape(title), "about": html.escape(about), "base": BASE, "path": path, "kind": kind,
+""" % {"title": html.escape(title), "about": html.escape(about), "base": BASE, "path": path, "kind": kind, "github": GITHUB,
        "script": script,
        "body": body, "version": nanogame.__version__, "markdown": markdown,
        "data": data_script(data)}
@@ -900,7 +913,8 @@ def home_html(found):
     data = {"@graph": [
         {"@type": "SoftwareSourceCode", "name": "nanogame", "description": about, "url": BASE + "/",
          "programmingLanguage": "Python", "runtimePlatform": "Python 3.10+", "version": nanogame.__version__,
-         "license": "https://www.apache.org/licenses/LICENSE-2.0"},
+         "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": AUTHOR,
+         "codeRepository": GITHUB, "sameAs": [GITHUB, "https://pypi.org/project/nanogame/"]},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
             for q, a in questions]}]}
@@ -942,6 +956,11 @@ def build(out):
     for name, e in found.items():
         files["examples/%s/index.html" % name] = example_html(name, found, made)
         files["examples/%s.md" % name] = "# %s\n\n%s\n\n%s\n" % (e["title"], e["about"], md_code(e["code"]))
+
+    files["404.html"] = shell(
+        "/404.html", "Not here · nanogame", "There is no such page.",
+        '<main id="main" class="home"><h1>There is no such page</h1><p>Try the <a href="/learn/">lessons</a>, the '
+        '<a href="/examples/">examples</a> or the <a href="/reference/">reference</a>.</p></main>', {"@type": "WebPage"})
 
     guide = blocks(src.doc)
     about = "Every function of nanogame, the Python library for easy games: what it does, its arguments and an example."
@@ -992,7 +1011,7 @@ def build(out):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-    for name in ("style.css", "copy.js", "home.js"):
+    for name in ASSETS:
         shutil.copyfile(os.path.join(SITE, name), os.path.join(out, name))
     return files
 
@@ -1000,4 +1019,4 @@ def build(out):
 if __name__ == "__main__":
     folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(SITE, "out")
     done = build(folder)
-    print("%d files in %s; llms-full.txt is %d KB" % (len(done) + 3, folder, len(done["llms-full.txt"].encode()) // 1024))
+    print("%d files in %s; llms-full.txt is %d KB" % (len(done) + len(ASSETS), folder, len(done["llms-full.txt"].encode()) // 1024))
