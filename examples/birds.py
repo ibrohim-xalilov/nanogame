@@ -1,7 +1,7 @@
 # Feed the birds: tap anywhere to throw a seed. The nearest bird flies to it and eats it.
 # Every bird is a Bird: it knows how to fly to a place, flap its wings and look where it goes.
 # Try it: add more birds, give them other colors, or make them fly faster.
-from egame import *
+from nanogame import *
 import random
 import math
 

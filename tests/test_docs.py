@@ -9,10 +9,10 @@ import tempfile
 import textwrap
 import unittest
 
-import egame
-from egame.__main__ import check
+import nanogame
+from nanogame.__main__ import check
 
-SOURCE = open(egame.__file__, encoding="utf-8").read()
+SOURCE = open(nanogame.__file__, encoding="utf-8").read()
 TREE = ast.parse(SOURCE)
 CLASSES = {n.name: n for n in TREE.body if isinstance(n, ast.ClassDef)}
 THINGS = ["_Thing", "_Circle", "_Rect", "_Line", "_Polygon", "_Text", "_Sprite", "Figure"]
@@ -30,7 +30,7 @@ def public(name):
 def documented():
     """(name, function or class node) of everything a program can use."""
     for f in functions(TREE):
-        if f.name in egame.__all__:
+        if f.name in nanogame.__all__:
             yield f.name, f
     for name in PUBLIC_CLASSES:
         yield name, CLASSES[name]
@@ -45,7 +45,7 @@ def examples():
     for name, doc in texts:
         lines = (doc or "").split("\n")
         for i, line in enumerate(lines):
-            if line.strip() not in ("Example:", "from egame import *"):
+            if line.strip() not in ("Example:", "from nanogame import *"):
                 continue
             whole = line.strip() != "Example:"      # the module's own: a complete program
             indent = len(line) - len(line.lstrip()) + (0 if whole else 1)
@@ -71,7 +71,7 @@ class Docs(unittest.TestCase):
 
     def test_every_argument_of_a_function_is_explained(self):
         for f in functions(TREE):
-            if f.name in egame.__all__ and f.name not in ("wait", "every"):   # "some seconds" says it
+            if f.name in nanogame.__all__ and f.name not in ("wait", "every"):   # "some seconds" says it
                 doc = ast.get_docstring(f)
                 starts = " ".join(l.split(":")[0].replace(",", " ") for l in doc.split("\n") if ":" in l).split()
                 for arg in f.args.args + f.args.kwonlyargs:
@@ -79,7 +79,7 @@ class Docs(unittest.TestCase):
 
     def test_the_numbers_of_things_are_explained(self):
         for name in THINGS:
-            cls = getattr(egame, name)
+            cls = getattr(nanogame, name)
             said = set()
             for base in cls.__mro__[:-1]:
                 body = CLASSES[base.__name__].body
@@ -91,7 +91,7 @@ class Docs(unittest.TestCase):
                 self.assertIn(field, said, name)
 
     def test_the_lists_in_enums_are_complete(self):
-        for kind in (egame.Ease, egame.Swipe, egame.Sound):
+        for kind in (nanogame.Ease, nanogame.Swipe, nanogame.Sound):
             for m in kind:
                 self.assertIn(m.name, re.findall(r"\w+", inspect.getdoc(kind)), kind.__name__)
 
@@ -111,8 +111,8 @@ class Docs(unittest.TestCase):
             count = 0
             for name, code in examples():
                 with self.subTest(name):
-                    if not code.startswith("from egame"):
-                        code = "from egame import *\n" + code
+                    if not code.startswith("from nanogame"):
+                        code = "from nanogame import *\n" + code
                     path = os.path.join(folder, "example%d.py" % count)
                     with open(path, "w", encoding="utf-8") as f:
                         f.write(code)
@@ -120,9 +120,9 @@ class Docs(unittest.TestCase):
                     self.assertIsNone(error, "%s\n%s" % (code, error))
                     count += 1
             self.assertGreater(count, 25)
-            if os.environ.get("EGAME_KEEP_EXAMPLES"):
+            if os.environ.get("NANOGAME_KEEP_EXAMPLES"):
                 import shutil
-                shutil.copytree(folder, os.environ["EGAME_KEEP_EXAMPLES"], dirs_exist_ok=True)
+                shutil.copytree(folder, os.environ["NANOGAME_KEEP_EXAMPLES"], dirs_exist_ok=True)
 
 
 if __name__ == "__main__":

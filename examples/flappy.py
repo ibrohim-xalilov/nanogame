@@ -1,6 +1,6 @@
 # Flappy bird: tap to flap, fly through the gaps between the pipes.
 # Try it: make the GAP bigger, or GRAVITY smaller, and it gets easy.
-from egame import *
+from nanogame import *
 import random
 import math
 

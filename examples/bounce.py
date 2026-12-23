@@ -1,7 +1,7 @@
 # Bouncy balls: tap to make a ball, drag it and let go to throw it.
 # Each ball rings a note when it hits something: big balls low, small ones high.
 # Try it: change GRAVITY or BOUNCE, or the colors.
-from egame import *
+from nanogame import *
 import random
 
 GRAVITY = 0.5

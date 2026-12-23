@@ -52,7 +52,7 @@ A star falls through the screen and is gone.
 When the star touches the basket you hear a coin, and the star starts again at the top in another place. If you miss it, it starts again too.
 
 - `star.touches(basket)` is true when the two touch.
-- `sound(Sound.COIN)` plays a sound that comes with egame. There are more in the [list of sounds](/reference/sound/), for example `Sound.POP` and `Sound.LASER`.
+- `sound(Sound.COIN)` plays a sound that comes with nanogame. There are more in the [list of sounds](/reference/sound/), for example `Sound.POP` and `Sound.LASER`.
 - `random.randint(20, 380)` is a number picked by luck. 20 and 380 keep the star inside the screen.
 
 No sound? Browsers start silent. Click the page once.

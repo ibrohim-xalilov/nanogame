@@ -2,11 +2,11 @@
 
 import unittest
 
-import egame
-from egame import *
+import nanogame
+from nanogame import *
 
 
-class Script(egame.Headless):
+class Script(nanogame.Headless):
     """Input at given frames, counted from now."""
 
     def __init__(self):
@@ -26,10 +26,10 @@ def down(x, y):
 
 class Promises(unittest.TestCase):
     def setUp(self):
-        for thing in (egame._rt, touch, keys, tilt):
+        for thing in (nanogame._rt, touch, keys, tilt):
             thing.__init__()
         self.input = Script()
-        egame._rt.attach(self.input)
+        nanogame._rt.attach(self.input)
         screen.clear()
         self.assertEqual(screen.height, 722)    # opens the window
 
@@ -65,7 +65,7 @@ class Promises(unittest.TestCase):
         self.assertEqual(bird.n, 1)
         screen.clear()
         frame()
-        self.assertEqual((bird.n, egame._rt.bg), (1, "#123456"))
+        self.assertEqual((bird.n, nanogame._rt.bg), (1, "#123456"))
 
     def test_who_gets_a_tap(self):
         taps = []

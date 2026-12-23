@@ -2,7 +2,7 @@
 # Tap a row: its ball glides to the other side, and the big star shows the same, bigger.
 # Tap "all at once": every ball goes, each its own way.
 # Try it: use one of these in a game of yours, like  score.animate(size=48, ease=Ease.BACK)
-from egame import *
+from nanogame import *
 
 COLORS = ["#ff5370", "#ff8a4c", "#ffcb47", "#7ee07e", "#4fc3f7", "#7c8cff", "#c77dff"]
 TOP = 230

@@ -2,7 +2,7 @@
 # Every kind of monster is a class of its own. They all come from Monster: it knows how to
 # take a hit and go "poof"; each kind only says how it looks and how it moves.
 # Try it: write a new kind of monster (class Spider(Monster): ...) and add it to KINDS.
-from egame import *
+from nanogame import *
 import random
 import math
 

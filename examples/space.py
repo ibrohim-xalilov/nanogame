@@ -1,7 +1,7 @@
 # Space shooter: fly with the arrows (or drag your finger), shoot with A (a finger shoots too).
 # 👾 zigzag, 🛸 shoot back and take two hits, ☄️ just fly at you. Three hits and you're out.
 # Try it: shoot faster (change 0.18), or give the ship three guns.
-from egame import *
+from nanogame import *
 import random
 import math
 

@@ -1,7 +1,7 @@
 # Jumper: the hero runs by itself. Tap to jump, tap again in the air to jump once more.
 # Jump over the spikes, catch the coins. It gets faster and faster.
 # Try it: change JUMP and GRAVITY, or give the hero another color.
-from egame import *
+from nanogame import *
 import random
 import math
 

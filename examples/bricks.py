@@ -1,7 +1,7 @@
 # Bricks: drag the paddle, break every brick. The grey bricks need two hits.
 # Catch a falling 🍄 and your paddle grows for a while.
 # Try it: add rows of bricks, or change the ball's SPEED.
-from egame import *
+from nanogame import *
 import random
 import math
 

@@ -1,4 +1,4 @@
-from egame import *
+from nanogame import *
 import random   #: 4
 
 background("#1d2b53")

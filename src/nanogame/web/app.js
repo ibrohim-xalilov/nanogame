@@ -1,5 +1,5 @@
 "use strict";
-// The page side of egame: draws the scenes Python sends, sends back touch, keys and tilt,
+// The page side of nanogame: draws the scenes Python sends, sends back touch, keys and tilt,
 // plays sounds. Messages: see _Runtime.receive and scene() in ../__init__.py, _desktop.py.
 
 const W = 400;
@@ -58,7 +58,7 @@ function onConfig(m) {
   if (webVersion !== null && webVersion !== m.web) return location.reload();
   webVersion = m.web;
   $("file").textContent = m.file;
-  document.title = m.file + " · egame";
+  document.title = m.file + " · nanogame";
   $("console").textContent = "";
   $("hint").hidden = $("error").hidden = $("again").hidden = true;
   stopMusic();
@@ -88,15 +88,15 @@ $("restart").onclick = () => send({ t: "restart" });
 // "play again" without writing a restart into the game.
 $("again").onclick = () => send({ t: "restart" });
 $("stop").onclick = () => { send({ t: "stop" }); stopMusic(); };
-$("rounded").checked = localStorage.getItem("egame.rounded") === "1";
+$("rounded").checked = localStorage.getItem("nanogame.rounded") === "1";
 phone.classList.toggle("round", $("rounded").checked);
 $("rounded").onchange = (e) => {
-  localStorage.setItem("egame.rounded", e.target.checked ? "1" : "0");
+  localStorage.setItem("nanogame.rounded", e.target.checked ? "1" : "0");
   phone.classList.toggle("round", e.target.checked);
 };
-$("autoreload").checked = localStorage.getItem("egame.autoreload") !== "0";
+$("autoreload").checked = localStorage.getItem("nanogame.autoreload") !== "0";
 $("autoreload").onchange = (e) => {
-  localStorage.setItem("egame.autoreload", e.target.checked ? "1" : "0");
+  localStorage.setItem("nanogame.autoreload", e.target.checked ? "1" : "0");
   send({ t: "autoreload", on: e.target.checked });
 };
 

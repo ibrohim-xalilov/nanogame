@@ -13,7 +13,7 @@ class Examples(unittest.TestCase):
     def test_all(self):
         files = sorted(glob.glob(os.path.join(ROOT, "examples", "*.py")))
         self.assertTrue(files)
-        r = subprocess.run([sys.executable, "-m", "egame", "check", *files], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-m", "nanogame", "check", *files], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 

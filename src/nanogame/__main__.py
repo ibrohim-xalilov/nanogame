@@ -1,4 +1,4 @@
-"""python -m egame check game.py ...    plays games without a window and reports errors
+"""python -m nanogame check game.py ...    plays games without a window and reports errors
 
 Each game runs 900 frames as fast as it can, with a fake player that taps, swipes, presses keys
 and tilts. To play a game yourself: python game.py
@@ -10,30 +10,30 @@ import os
 import sys
 import traceback
 
-import egame
+import nanogame
 
 
 def check(path, frames=900, backend=None):
     """Plays one game in this process. Returns (error or None, frames played, how it ended).
     backend: instead of a Headless one that plays so many frames."""
     path = os.path.abspath(path)
-    rt = egame._rt
-    for thing in (rt, egame.touch, egame.keys, egame.tilt):
+    rt = nanogame._rt
+    for thing in (rt, nanogame.touch, nanogame.keys, nanogame.tilt):
         thing.__init__()
-    egame._every.clear()
+    nanogame._every.clear()
     folder, old_folder, old_path = os.path.dirname(path), os.getcwd(), list(sys.path)
     names = {"__name__": "__main__", "__file__": path, "__builtins__": __builtins__}
     try:
         with open(path, encoding="utf-8") as f:
             source = f.read()
-        rt.attach(backend or egame.Headless(frames), folder, source)
+        rt.attach(backend or nanogame.Headless(frames), folder, source)
         rt.game_globals = names
         os.chdir(folder)
         sys.path.insert(0, folder)
         exec(compile(source, path, "exec"), names)
         rt.finish()
         return None, rt.ticks, "ended"
-    except egame._Done:
+    except nanogame._Done:
         return None, rt.ticks, "still running"
     except SystemExit:
         return None, rt.ticks, "exit"
@@ -45,8 +45,8 @@ def check(path, frames=900, backend=None):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="python -m egame", description="Tools for egame games.")
-    parser.add_argument("--version", action="version", version="egame " + egame.__version__)
+    parser = argparse.ArgumentParser(prog="python -m nanogame", description="Tools for nanogame games.")
+    parser.add_argument("--version", action="version", version="nanogame " + nanogame.__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     c = commands.add_parser("check", help="play games without a window and report errors")
     c.add_argument("files", nargs="+", help="game files (*.py)")

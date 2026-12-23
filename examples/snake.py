@@ -1,7 +1,7 @@
 # Snake: swipe to turn. Eat the apples, don't hit the walls or yourself.
 # The snake gets a little faster with every apple.
 # Try it: change CELL to make the board bigger or smaller.
-from egame import *
+from nanogame import *
 import random
 
 CELL = 25

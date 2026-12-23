@@ -1,6 +1,6 @@
 # Piano: tap the keys. Or let it play a song, or record your own and play it back.
 # Try it: write a new song in SONGS (a note and how long it lasts, in beats).
-from egame import *
+from nanogame import *
 import random
 
 WHITE = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"]

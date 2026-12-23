@@ -1,4 +1,4 @@
-"""A tiny HTTP + WebSocket server (stdlib only) that connects egame to its browser page.
+"""A tiny HTTP + WebSocket server (stdlib only) that connects nanogame to its browser page.
 
 It listens on 127.0.0.1 only. Any site open in the browser can still try to reach it, so the
 Host and Origin headers must be the page's own, and of the game's folder only pictures and
@@ -59,7 +59,7 @@ class Hub:
                 if not port or time.monotonic() > deadline:
                     raise RuntimeError("no free port for the game page (%d-%d)" % (ports[0], ports[-1]))
                 time.sleep(0.05)
-        threading.Thread(target=self._server.serve_forever, args=(0.1,), name="egame-server", daemon=True).start()
+        threading.Thread(target=self._server.serve_forever, args=(0.1,), name="nanogame-server", daemon=True).start()
         return "http://127.0.0.1:%d/" % self.port
 
     def close(self):

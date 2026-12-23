@@ -1,4 +1,4 @@
-from egame import *
+from nanogame import *
 import math   #: 8
 import random   #: 2
 

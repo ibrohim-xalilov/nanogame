@@ -15,9 +15,9 @@ import time
 import unittest
 from unittest import mock
 
-from egame import _server
+from nanogame import _server
 
-GAME = """from egame import *
+GAME = """from nanogame import *
 ball = circle(100, 100, 20, "%s")
 print("hello")
 while frame():
@@ -85,8 +85,8 @@ class Desktop(unittest.TestCase):
 
     def run_game(self, source):
         self.write(source)
-        env = dict(os.environ, EGAME_NO_BROWSER="1", PYTHONIOENCODING="utf-8")
-        env.pop("EGAME_PORT", None)
+        env = dict(os.environ, NANOGAME_NO_BROWSER="1", PYTHONIOENCODING="utf-8")
+        env.pop("NANOGAME_PORT", None)
         self.process = subprocess.Popen([sys.executable, os.path.basename(self.path)], cwd=self.folder, env=env,
                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         self.addCleanup(self.end)
@@ -154,13 +154,13 @@ class Desktop(unittest.TestCase):
     def test_a_typo_is_shown_and_the_next_save_plays(self):
         page = self.run_game(GAME % "#ff0000")
         self.color(page, "#ff0000")
-        self.write("from egame import *\ncircle(1, 2\n")
+        self.write("from nanogame import *\ncircle(1, 2\n")
         self.assertIn("SyntaxError", page.until("error")["text"])
         self.write(GAME % "#00ff00")
         self.next_run("#00ff00")
 
     def test_error_names_the_line(self):
-        page = self.run_game("from egame import *\ncircle(1, 2, 3)\nframe()\nboom\n")
+        page = self.run_game("from nanogame import *\ncircle(1, 2, 3)\nframe()\nboom\n")
         error = page.until("error")
         self.assertEqual(error["line"], 4)
         self.assertIn("Line 4: boom\nNameError", error["text"])
@@ -176,7 +176,7 @@ class Desktop(unittest.TestCase):
         self.next_run("#00ff00")
 
     def test_stop_ends_a_loop_that_never_draws(self):
-        page = self.run_game("from egame import *\ncircle(1, 2, 3)\nwhile True:\n    pass\n")
+        page = self.run_game("from nanogame import *\ncircle(1, 2, 3)\nwhile True:\n    pass\n")
         page.until("frame")
         page.send({"t": "stop"})
         page.until("stopped")
@@ -184,7 +184,7 @@ class Desktop(unittest.TestCase):
         self.assertEqual(self.process.wait(10), 0)
 
     def test_the_end_plays_the_last_animation(self):
-        page = self.run_game("from egame import *\nc = circle(0, 50, 3)\nc.glide(300, 50, 0.3)\n")
+        page = self.run_game("from nanogame import *\nc = circle(0, 50, 3)\nc.glide(300, 50, 0.3)\n")
         page.until("ended")
         self.assertEqual(self.color(self.page(), "#ffffff")["objs"][0]["x"], 300)
 

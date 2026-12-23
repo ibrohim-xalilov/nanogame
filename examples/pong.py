@@ -1,6 +1,6 @@
 # Ping-pong against the computer: move your paddle with your finger. First to 5 wins.
 # Try it: make the computer faster (CPU_SPEED) or the ball slower (START_SPEED).
-from egame import *
+from nanogame import *
 import random
 import math
 

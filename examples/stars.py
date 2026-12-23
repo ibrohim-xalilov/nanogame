@@ -1,7 +1,7 @@
 # Catch the stars: move the basket with your finger.
 # ⭐ is 1 point, 🌟 is 5. Don't catch a 💣! Miss three stars and the night is over.
 # Try it: make the stars fall faster, or add a new kind of thing that falls.
-from egame import *
+from nanogame import *
 import random
 import math
 

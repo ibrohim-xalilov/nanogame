@@ -1,4 +1,4 @@
-from egame import *
+from nanogame import *
 import random   #: 8
 
 circle(200, 300, 50, "#ffcc00")   #: 1-1

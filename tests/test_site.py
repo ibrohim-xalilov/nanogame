@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 
-import egame
+import nanogame
 
 BUILD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site", "build.py")
 VOID = {"meta", "link", "br", "img", "hr", "input"}
@@ -89,9 +89,9 @@ class Site(unittest.TestCase):
 
     def test_the_text_for_ai_has_every_name(self):
         text = self.files["/llms-full.txt"]
-        for name in egame.__all__:
+        for name in nanogame.__all__:
             self.assertRegex(text, r"\b%s\b" % name)
-        for cls in (egame._Thing, egame.Group):
+        for cls in (nanogame._Thing, nanogame.Group):
             for name in vars(cls):
                 if not name.startswith("_"):
                     self.assertRegex(text, r"\.%s\b" % name)

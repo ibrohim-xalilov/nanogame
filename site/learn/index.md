@@ -1,4 +1,4 @@
-# Learn egame
+# Learn nanogame
 Four lessons, from one circle on the screen to a game with its own monsters. Every step is a program that runs.
 
 You will draw a scene, then make three games. Every step adds a few lines, shows what you should see, and gives you something to try. If you have met variables, `if`, `for` and `while` in Python before, you are ready. The rest is explained when it comes.
@@ -6,12 +6,12 @@ You will draw a scene, then make three games. Every step adds a few lines, shows
 ## Before you start
 
 1. Install Python 3.10 or newer from [python.org](https://www.python.org/downloads/).
-2. Open a terminal and install egame: `pip install egame`
+2. Open a terminal and install nanogame: `pip install nanogame`
 3. Make a file called `my_game.py` and write the program below in it.
 4. In the terminal, in the folder of that file: `python my_game.py`
 
 ```
-from egame import *
+from nanogame import *
 
 circle(200, 300, 50, "#ffcc00")
 ```

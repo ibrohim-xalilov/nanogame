@@ -1,6 +1,6 @@
 # Day and night: a picture made of shapes. Tap the screen and the day turns to night.
 # Try it: change the colors (#RRGGBB), move the house, add a second tree.
-from egame import *
+from nanogame import *
 import random
 
 # The sky: stripes, a little lighter towards the ground

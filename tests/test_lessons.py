@@ -6,8 +6,8 @@ import sys
 import tempfile
 import unittest
 
-import egame
-from egame.__main__ import check
+import nanogame
+from nanogame.__main__ import check
 
 SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site")
 if os.path.exists(SITE):
@@ -67,11 +67,11 @@ class Lessons(unittest.TestCase):
     def test_names_in_the_text_exist(self):
         """`Sound.POP`, `basket.glide(...)`: whatever is written after a dot is a real name."""
         known = {"randint", "choice", "sin", "org", "py", "add", "speed", "vy", "time", "taps", "hit", "update"}
-        for cls in (egame._Thing, egame.Figure, egame._Circle, egame._Text, egame.Group, egame._Touch, egame._Keys,
-                    egame._Tilt, egame._Screen):
+        for cls in (nanogame._Thing, nanogame.Figure, nanogame._Circle, nanogame._Text, nanogame.Group, nanogame._Touch, nanogame._Keys,
+                    nanogame._Tilt, nanogame._Screen):
             known.update(vars(cls), getattr(cls, "_numbers", ()), getattr(cls, "_fields", ()))
-        known.update(vars(egame.screen), vars(egame.touch), vars(egame.keys), vars(egame.tilt))
-        for enum in (egame.Sound, egame.Ease, egame.Swipe):
+        known.update(vars(nanogame.screen), vars(nanogame.touch), vars(nanogame.keys), vars(nanogame.tilt))
+        for enum in (nanogame.Sound, nanogame.Ease, nanogame.Swipe):
             known.update(enum.__members__)
         for name in self.texts:
             for code in re.findall(r"`([^`\n]+)`", lessons.read(name + ".md")):

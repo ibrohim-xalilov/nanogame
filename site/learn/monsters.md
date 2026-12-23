@@ -26,7 +26,7 @@ A **class** is like a cookie cutter: it says what a frog is like. `Frog(100)` cu
 
 A new frog every second, and each walks at its own speed.
 
-`update` is a special name. Write it in your class, and egame calls it in every frame, for every frog. You never call it yourself.
+`update` is a special name. Write it in your class, and nanogame calls it in every frame, for every frog. You never call it yourself.
 
 `self.speed` belongs to one frog. Ten frogs have ten speeds.
 
@@ -50,7 +50,7 @@ Inside a class, `every(1.2)` is a separate clock for each frog. They do not all 
 
 Tap a frog: pop, and it is gone.
 
-`on_tap` is the second special name. egame calls it when somebody taps this thing. If two are on top of each other, only the front one gets the tap.
+`on_tap` is the second special name. nanogame calls it when somebody taps this thing. If two are on top of each other, only the front one gets the tap.
 
 > **Try it.** Let the frog shrink instead of disappearing: `self.animate(scale=0, seconds=0.2)` in place of `self.remove()`.
 
@@ -111,4 +111,4 @@ The bat flies in waves. `self.time` grows all the time, and `math.sin` turns it 
 - A boss that needs three taps: `self.taps = 3` in `__init__`, one less in every `on_tap`.
 - Write Catch the stars again with classes: `Star`, and `Bomb(Star)`.
 
-That was the last lesson. You know enough to make a game of your own. The [reference](/reference/) has every name in egame, and [common mistakes](/reference/mistakes/) helps when something does not work.
+That was the last lesson. You know enough to make a game of your own. The [reference](/reference/) has every name in nanogame, and [common mistakes](/reference/mistakes/) helps when something does not work.

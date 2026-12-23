@@ -1,4 +1,4 @@
-"""egame on a computer: `python game.py` shows the game in a browser page.
+"""nanogame on a computer: `python game.py` shows the game in a browser page.
 
 Nothing happens on import. The first thing drawn opens the page (see _Runtime.ensure_open);
 from then on:
@@ -23,8 +23,8 @@ import webbrowser
 from . import _server
 
 RESTART = 75                 # exit code of a run that asks its parent for another one
-PORT_ENV = "EGAME_PORT"      # set for a run that has a parent: the port the page is on
-NO_BROWSER = "EGAME_NO_BROWSER"
+PORT_ENV = "NANOGAME_PORT"      # set for a run that has a parent: the port the page is on
+NO_BROWSER = "NANOGAME_NO_BROWSER"
 PAGE_SECONDS = 60            # how long a restarted game waits for the page
 GONE_SECONDS = 3             # no page for this long: it was closed, not reloaded
 
@@ -61,26 +61,26 @@ class Desktop:
         self.autoreload = True
         self._once = threading.Lock()
 
-    # -- what egame calls
+    # -- what nanogame calls
 
     def open(self, rt):
         from . import _uses_keys, __version__
         self.rt = rt
-        self.config = {"t": "config", "file": os.path.basename(self.path or "egame"),
+        self.config = {"t": "config", "file": os.path.basename(self.path or "nanogame"),
                        "keys": _uses_keys(rt.source), "web": __version__}
         port = int(os.environ.get(PORT_ENV, 0))
         self.hub = _server.Hub(rt.files_dir, self._on_message)
         url = self.hub.start(port or None)
         self._hook()
         if not port:
-            print("egame: %s  (close the page or press Ctrl+C to stop)" % url, flush=True)
+            print("nanogame: %s  (close the page or press Ctrl+C to stop)" % url, flush=True)
         sys.stdout = _Tee(sys.stdout, rt, False)
         # A page that is already open connects by itself in a moment
         if not rt.ready.wait(3 if port else 1) and not os.environ.get(NO_BROWSER):
             webbrowser.open(url)
         if not rt.ready.wait(PAGE_SECONDS if port else None):
             _exit(0)                # nobody is watching any more (the terminal was closed, say)
-        threading.Thread(target=self._watch, name="egame-watch", daemon=True).start()
+        threading.Thread(target=self._watch, name="nanogame-watch", daemon=True).start()
 
     def frame(self, rt):
         while self.halted and threading.current_thread() is threading.main_thread():
@@ -127,7 +127,7 @@ class Desktop:
         sys.excepthook = self._on_error
         if self.path:
             # Not a daemon: Python waits for it, and it waits for the page
-            threading.Thread(target=self._keep, name="egame-keep").start()
+            threading.Thread(target=self._keep, name="nanogame-keep").start()
 
     def _on_error(self, kind, exc, tb):
         if issubclass(kind, _Stop):
@@ -217,7 +217,7 @@ class Desktop:
             if code == 0:
                 return 0
             # It stopped before it drew anything (Python has printed why): wait for a better one
-            print("egame: fix it and save the file, the game will start again", file=sys.__stderr__, flush=True)
+            print("nanogame: fix it and save the file, the game will start again", file=sys.__stderr__, flush=True)
             while _mtime(self.path) in (None, before):
                 time.sleep(0.25)
             time.sleep(0.1)

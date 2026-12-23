@@ -1,7 +1,7 @@
 # Catch the apples: tilt the phone to move the basket (or drag it with your finger).
 # An apple shakes on the tree before it falls: watch the tree! 🍏 is worth 3. Watch out for 🐝.
 # Try it: change GRAVITY, or how often apples fall.
-from egame import *
+from nanogame import *
 import random
 
 GRAVITY = 0.18

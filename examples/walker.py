@@ -1,7 +1,7 @@
 # A walk in the city: the arrows walk, A jumps. Tap someone and they jump; walk up to someone and you say hi.
 # The Person class is the kind of thing you (or a friend, or an AI) write once and then just use:
 # hero.walk(3), hero.jump(), hero.say("Hi!").
-from egame import *
+from nanogame import *
 import math
 import random
 

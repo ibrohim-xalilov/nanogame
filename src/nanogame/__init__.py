@@ -1,6 +1,6 @@
-"""egame — easy games in Python.
+"""nanogame — easy games in Python.
 
-    from egame import *
+    from nanogame import *
 
     background("#101030")
     ball = circle(200, 100, 30, "#ff9000")
@@ -139,7 +139,7 @@ class Swipe(_Choice):
 
 
 class Sound(_Choice):
-    """The sounds that come with egame: sound(Sound.COIN)
+    """The sounds that come with nanogame: sound(Sound.COIN)
 
         POP  COIN  JUMP  HIT  LASER  EXPLODE  POWER  WIN  LOSE  CLICK
 
@@ -285,7 +285,7 @@ class _Runtime:
         self.opened = True
         self.backend.open(self)
         if self.backend.autoflush:
-            threading.Thread(target=self._autoflush, name="egame-autoflush", daemon=True).start()
+            threading.Thread(target=self._autoflush, name="nanogame-autoflush", daemon=True).start()
 
     def receive(self, m):
         """Input from the window (any thread)."""
@@ -1920,7 +1920,7 @@ def sound(which: Sound | str, volume: float = 1.0) -> None:
     """Plays a sound; the game does not wait for it, and several can sound at once. (A browser
     stays silent until the page is clicked once.)
 
-    which: one that comes with egame, like Sound.COIN (see Sound), or a file next to your
+    which: one that comes with nanogame, like Sound.COIN (see Sound), or a file next to your
         program, like "boom.wav" (wav, mp3, ogg).
     volume: 0 is silent, 1 is full.
 

@@ -6,12 +6,12 @@
     examples/<name>/index.html           a game from examples/ with its picture and program
     learn/<name>/index.html              a lesson, out of site/learn (see lessons.py)
     learn/<name>.md                      the same lesson as Markdown
-    reference/<name>/index.html          a page about a name, out of egame's own docstrings
+    reference/<name>/index.html          a page about a name, out of nanogame's own docstrings
     reference/<name>.md                  the same page as Markdown
     llms.txt, llms-full.txt              the list of those, and everything in one text
     sitemap.xml, robots.txt, style.css
 
-Nothing is written twice: change a docstring in src/egame/__init__.py and build again. The
+Nothing is written twice: change a docstring in src/nanogame/__init__.py and build again. The
 pictures are drawn by running the examples and the steps of the lessons. Standard library only.
 """
 
@@ -33,11 +33,11 @@ SITE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SITE)
 sys.path[:0] = [os.path.join(ROOT, "src"), SITE]
 
-import egame                                # noqa: E402
+import nanogame                                # noqa: E402
 import lessons                              # noqa: E402
-from egame.__main__ import check            # noqa: E402
+from nanogame.__main__ import check            # noqa: E402
 
-BASE = "https://egame.xalilov.uz"
+BASE = "https://nanogame.xalilov.uz"
 
 # The order of the menu. A page is about one name or more: names that differ only by a capital
 # letter share one, because /sound/ and /Sound/ are the same folder on Windows and macOS.
@@ -65,7 +65,7 @@ TYPES = {"float": "number", "int": "whole number", "str": "text", "bool": "True 
          "_Thing | Sequence[_Thing]": "things", "_ThingT": "thing", "list[_Some]": "list of things",
          "list[tuple[float, float]]": "list of corners"}
 
-# (wrong, right, why, whether egame stops with an error). Both sides are run by the build.
+# (wrong, right, why, whether nanogame stops with an error). Both sides are run by the build.
 MISTAKES = [
     ('circle(200, 300, 20, "red")', 'circle(200, 300, 20, "#ff0000")', "Colors are written as #rrggbb.", True),
     ('text(200, 60, "Score")', 'text("Score", 200, 60)', "In text and sprite the content comes first.", True),
@@ -112,7 +112,7 @@ def decorators(f):
 
 class Source:
     def __init__(self):
-        with open(egame.__file__, encoding="utf-8") as f:
+        with open(nanogame.__file__, encoding="utf-8") as f:
             tree = ast.parse(f.read())
         self.doc = ast.get_docstring(tree)
         self.functions = {f.name: f for f in functions(tree)}
@@ -143,7 +143,7 @@ class Source:
 
 
 def arguments(f):
-    """[(name, type, default or None)]; the ones for egame's own error messages are left out."""
+    """[(name, type, default or None)]; the ones for nanogame's own error messages are left out."""
     a = f.args
     defaults = [None] * (len(a.args) - len(a.defaults)) + a.defaults
     out = [(x.arg, x, d) for x, d in zip(a.args, defaults) if x.arg != "self"]
@@ -181,7 +181,7 @@ def blocks(doc, names=()):
         if lines[i].strip() == "Example:":
             code, i = deeper(lines, i + 1)
             # Shown whole, so that it runs as it is when somebody copies it
-            out.append(("example", "from egame import *\n\n" + code))
+            out.append(("example", "from nanogame import *\n\n" + code))
             continue
         if lines[i].startswith("    "):
             code, i = deeper(lines, i)
@@ -228,13 +228,13 @@ def pages(src):
     """slug -> page: title, about (one sentence), sections: [title or None, signature or None, blocks,
     argument types, members]"""
     covered = {n for slug in menu() for n in SHARED.get(slug, [slug])}
-    missing = set(egame.__all__) - covered
+    missing = set(nanogame.__all__) - covered
     if missing:
         raise SystemExit("not in MENU: " + ", ".join(sorted(missing)))
     made = {}
     for slug in menu():
         if slug == "mistakes":
-            made[slug] = {"title": "Common mistakes", "about": "What goes wrong most often in egame programs, "
+            made[slug] = {"title": "Common mistakes", "about": "What goes wrong most often in nanogame programs, "
                           "and how to write it instead.", "sections": []}
             continue
         sections = []
@@ -297,7 +297,7 @@ SHOT = {"wait_tap": 10, "melody": 5, "wait": 45, "Swipe": 5, "animate": 4, "ever
         "touches": 40, "group": 75}
 
 
-class Finger(egame.Headless):
+class Finger(nanogame.Headless):
     """Stops at a frame. A finger comes down at 20, moves, and taps again at 40 and 60."""
 
     def __init__(self, stop):
@@ -307,7 +307,7 @@ class Finger(egame.Headless):
     def poll(self):
         n = self.rt.ticks
         if n >= self.stop:
-            raise egame._Done(n)
+            raise nanogame._Done(n)
         x = 120 + n * 2.5
         if n in (20, 40, 60):
             return [{"t": "up", "x": x, "y": 380}, {"t": "down", "x": x, "y": 380}]
@@ -323,7 +323,7 @@ class Script(Finger):
 
     def poll(self):
         if self.rt.ticks >= self.stop:
-            raise egame._Done(self.rt.ticks)
+            raise nanogame._Done(self.rt.ticks)
         return self.events.get(self.rt.ticks, [])
 
 
@@ -335,11 +335,11 @@ def play(code, player, seed=1):
             open(os.path.join(folder, name), "wb").close()
         path = os.path.join(folder, "example.py")
         with open(path, "w", encoding="utf-8") as f:
-            f.write(code if "from egame import" in code else "from egame import *\n" + code)
+            f.write(code if "from nanogame import" in code else "from nanogame import *\n" + code)
         error, _, _ = check(path, backend=player)
     if error:
         raise SystemExit("an example does not run:\n%s\n%s" % (code, error))
-    scene = egame._rt.scene()
+    scene = nanogame._rt.scene()
     return None if scene["empty"] or not scene["objs"] and scene["bg"] == "#000000" else scene
 
 
@@ -390,11 +390,11 @@ def svg(scene):
 
 
 def complaint(code):
-    """The message egame stops this program with."""
+    """The message nanogame stops this program with."""
     with tempfile.TemporaryDirectory() as folder:
         path = os.path.join(folder, "wrong.py")
         with open(path, "w", encoding="utf-8") as f:
-            f.write("from egame import *\n" + code)
+            f.write("from nanogame import *\n" + code)
         error, _, _ = check(path, frames=600)   # long enough for the fake player to swipe
     return error.strip().split("\n")[-1] if error else None
 
@@ -450,7 +450,7 @@ def colored(code):
     for t in tokens:
         kind = {tokenize.STRING: "s", tokenize.COMMENT: "c", tokenize.NUMBER: "n"}.get(t.type)
         if t.type == tokenize.NAME:
-            kind = "k" if keyword.iskeyword(t.string) else "e" if t.string in egame.__all__ else None
+            kind = "k" if keyword.iskeyword(t.string) else "e" if t.string in nanogame.__all__ else None
         if not t.string.strip() or t.start[0] > len(lines):
             continue
         while row < t.start[0]:
@@ -501,7 +501,7 @@ def html_page(slug, page, made, where):
             out.append('<section class="mistake"><p>%s</p><h2 class="no">Not this</h2>%s%s'
                        '<h2 class="yes">This</h2>%s</section>' % (
                            prose(why, where), html_code(wrong),
-                           '<p class="says">egame says: <samp>%s</samp></p>' % html.escape(message, quote=False)
+                           '<p class="says">nanogame says: <samp>%s</samp></p>' % html.escape(message, quote=False)
                            if message else "", html_code(right)))
     for i, s in enumerate(page["sections"]):
         if i and s["title"]:
@@ -535,7 +535,7 @@ def html_page(slug, page, made, where):
     if at + 1 < len(order):
         near.append('<a rel="next" href="/reference/%s/">%s →</a>' % (order[at + 1], made[order[at + 1]]["title"]))
     out.append('<nav class="near" aria-label="Next pages">%s</nav>' % "".join(near))
-    return frame_html(here, page["title"] + " · egame", page["about"], "\n".join(out), made, here.rstrip("/") + ".md")
+    return frame_html(here, page["title"] + " · nanogame", page["about"], "\n".join(out), made, here.rstrip("/") + ".md")
 
 
 def data_script(data):
@@ -555,7 +555,7 @@ def frame_html(path, title, about, body, made, markdown="/llms-full.txt"):
                 x, ' aria-current="page"' if path == "/reference/%s/" % x else "", html.escape(made[x]["title"])) for x in slugs)))
     data = {"@type": "TechArticle", "headline": title, "description": about,
             "url": BASE + path, "inLanguage": "en", "programmingLanguage": "Python",
-            "about": {"@type": "SoftwareSourceCode", "name": "egame", "programmingLanguage": "Python"}}
+            "about": {"@type": "SoftwareSourceCode", "name": "nanogame", "programmingLanguage": "Python"}}
     return shell(path, title, about, """<div class="page">
 <nav class="side" aria-label="Pages"><details open><summary>Pages</summary>%s</details></nav>
 <main id="main">
@@ -575,7 +575,7 @@ def shell(path, title, about, body, data, markdown="/llms-full.txt", kind="artic
 <link rel="canonical" href="%(base)s%(path)s">
 <link rel="alternate" type="text/markdown" href="%(markdown)s">
 <meta property="og:type" content="%(kind)s">
-<meta property="og:site_name" content="egame">
+<meta property="og:site_name" content="nanogame">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(about)s">
 <meta property="og:url" content="%(base)s%(path)s">
@@ -585,15 +585,15 @@ def shell(path, title, about, body, data, markdown="/llms-full.txt", kind="artic
 </head>
 <body>
 <a class="skip" href="#main">Skip to the text</a>
-<header><a class="logo" href="/">egame</a> <span>easy games in Python</span>
+<header><a class="logo" href="/">nanogame</a> <span>easy games in Python</span>
 <nav aria-label="Site"><a href="/learn/">Learn</a> <a href="/examples/">Examples</a> <a href="/reference/">Reference</a></nav></header>
 %(body)s
-<footer>egame %(version)s · Apache License 2.0 · <a href="%(markdown)s">this page as text</a> · <a href="/llms-full.txt">everything as text, for AI</a></footer>
+<footer>nanogame %(version)s · Apache License 2.0 · <a href="%(markdown)s">this page as text</a> · <a href="/llms-full.txt">everything as text, for AI</a></footer>
 </body>
 </html>
 """ % {"title": html.escape(title), "about": html.escape(about), "base": BASE, "path": path, "kind": kind,
        "script": script,
-       "body": body, "version": egame.__version__, "markdown": markdown,
+       "body": body, "version": nanogame.__version__, "markdown": markdown,
        "data": data_script(data)}
 
 
@@ -632,7 +632,7 @@ def md_page(slug, page, level=1):
         for wrong, right, why, stops in MISTAKES:
             out += [why, "Not this:", md_code(wrong)]
             if stops:
-                out.append("egame says: `%s`" % complaint(wrong))
+                out.append("nanogame says: `%s`" % complaint(wrong))
             out += ["This:", md_code(right)]
     for i, s in enumerate(page["sections"]):
         if i and s["title"]:
@@ -764,7 +764,7 @@ def lesson_html(name, page, made, where):
             "/reference/", "Reference")
         out.append('<nav class="near" aria-label="Next pages"><a rel="prev" href="%s">← %s</a>'
                    '<a rel="next" href="%s">%s →</a></nav>' % (*back, *on))
-    title = page["title"] + (" · egame" if name else ": easy games in Python, step by step")
+    title = page["title"] + (" · nanogame" if name else ": easy games in Python, step by step")
     return frame_html(path, title, page["about"], "\n".join(out), made, path.rstrip("/") + ".md")
 
 
@@ -803,7 +803,7 @@ def example(name):
     about = " ".join(line[2:] for line in code[:code.index("\nfrom ")].split("\n"))
     title = "Ways to move" if name == "easing" else about.split(":")[0]
     frames, events, seed = lessons.shots(EXAMPLES[name])
-    player = Script(frames[0], events) if events else egame.Headless(frames[0], height=HEIGHT)
+    player = Script(frames[0], events) if events else nanogame.Headless(frames[0], height=HEIGHT)
     return {"title": title, "about": about, "code": code, "picture": svg(play(code, player, seed)),
             "lines": code.count("\n") + 1}
 
@@ -826,7 +826,7 @@ def example_html(name, found, made):
 <div class="step"><div class="program">%s</div><div class="shots">%s</div></div>
 <nav class="near" aria-label="Next pages">%s</nav>""" % (
         html.escape(e["title"]), html.escape(e["about"], quote=False), html_code(e["code"]), e["picture"], near)
-    return frame_html("/examples/%s/" % name, "%s: a game in Python with egame" % e["title"], e["about"], body, made,
+    return frame_html("/examples/%s/" % name, "%s: a game in Python with nanogame" % e["title"], e["about"], body, made,
                       "/examples/%s.md" % name)
 
 
@@ -866,7 +866,7 @@ def bouncing(code):
     if path[0] != path[-1] or len({x for x, _ in path}) != 3:
         raise SystemExit("the program of the first page does not come back to where it started")
     path.pop()
-    seconds = "%.2fs" % (len(path) / egame.FPS)
+    seconds = "%.2fs" % (len(path) / nanogame.FPS)
     fingers = []
     for at, x in taps:
         begin = at - low
@@ -893,18 +893,18 @@ def home_html(found):
                         "games": example_cards(found, list(found)[:AT_HOME]), "count": str(len(found)),
                         "base": BASE}.items():
         body = body.replace("{{%s}}" % name, value)
-    about = ("egame is a free Python library for making small games: a circle is one line, the game loop is one line, "
+    about = ("nanogame is a free Python library for making small games: a circle is one line, the game loop is one line, "
              "and the game opens in your browser. Lessons, examples and a full reference.")
     plain = lambda x: " ".join(html.unescape(re.sub(r"<[^>]+>", "", x)).split())
     questions = re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", body, re.S)
     data = {"@graph": [
-        {"@type": "SoftwareSourceCode", "name": "egame", "description": about, "url": BASE + "/",
-         "programmingLanguage": "Python", "runtimePlatform": "Python 3.10+", "version": egame.__version__,
+        {"@type": "SoftwareSourceCode", "name": "nanogame", "description": about, "url": BASE + "/",
+         "programmingLanguage": "Python", "runtimePlatform": "Python 3.10+", "version": nanogame.__version__,
          "license": "https://www.apache.org/licenses/LICENSE-2.0"},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
             for q, a in questions]}]}
-    return shell("/", "egame: easy games in Python", about, body, data, "/llms.txt", "website", "home.js")
+    return shell("/", "nanogame: easy games in Python", about, body, data, "/llms.txt", "website", "home.js")
 
 
 # ---------------------------------------------------------------- the build
@@ -935,7 +935,7 @@ def build(out):
     files["index.html"] = home_html(found)
     about = "%d games and scenes in Python, each one a single file to run, read and change." % len(found)
     files["examples/index.html"] = frame_html(
-        "/examples/", "Example games in Python · egame", about,
+        "/examples/", "Example games in Python · nanogame", about,
         "<h1>Examples</h1><p>%s Copy one, save it as <code>my_game.py</code>, and run it with "
         "<code>python my_game.py</code>. Most of them say at the top what to try first.</p>%s" % (
             about, example_cards(found, list(found))), made)
@@ -944,8 +944,8 @@ def build(out):
         files["examples/%s.md" % name] = "# %s\n\n%s\n\n%s\n" % (e["title"], e["about"], md_code(e["code"]))
 
     guide = blocks(src.doc)
-    about = "Every function of egame, the Python library for easy games: what it does, its arguments and an example."
-    index = ["<h1>egame reference</h1>"]
+    about = "Every function of nanogame, the Python library for easy games: what it does, its arguments and an example."
+    index = ["<h1>nanogame reference</h1>"]
     start = next(i for i, (k, _) in enumerate(guide) if k == "code")
     for i, (kind, value) in enumerate(guide[1:-1], 1):
         index.append(html_blocks([("example" if i == start else kind, value)], [], where, "/reference/", "module"))
@@ -953,11 +953,11 @@ def build(out):
         index.append("<h2>%s</h2><dl>%s</dl>" % (group, "".join(
             '<dt><a href="/reference/%s/">%s</a></dt><dd>%s</dd>' % (
                 x, html.escape(made[x]["title"]), prose(made[x]["about"], where)) for x in slugs)))
-    files["reference/index.html"] = frame_html("/reference/", "egame reference: easy games in Python", about,
+    files["reference/index.html"] = frame_html("/reference/", "nanogame reference: easy games in Python", about,
                                                "\n".join(index), made)
 
-    head = "# egame\n\n> %s No dependencies, Python 3.10 or newer. Version %s.\n" % (
-        "Easy games in Python: a circle, a loop, and you have a game.", egame.__version__)
+    head = "# nanogame\n\n> %s No dependencies, Python 3.10 or newer. Version %s.\n" % (
+        "Easy games in Python: a circle, a loop, and you have a game.", nanogame.__version__)
     links = "\n## Lessons\n\n%s\n" % "\n".join(
         "- [%s](%s/learn/%s.md): %s" % (x["title"], BASE, n, x["about"]) for n, x in LEARN.items())
     links += "\n## Complete games\n\n%s\n" % "\n".join(
@@ -965,7 +965,7 @@ def build(out):
     links += "\n".join("\n## %s\n\n%s" % (group, "\n".join(
         "- [%s](%s/reference/%s.md): %s" % (made[x]["title"], BASE, x, made[x]["about"]) for x in slugs))
         for group, slugs in MENU)
-    files["llms.txt"] = "%s\negame is not pygame: it has its own, much smaller set of names. Everything in one file: %s/llms-full.txt\n%s\n" % (
+    files["llms.txt"] = "%s\nnanogame is not pygame: it has its own, much smaller set of names. Everything in one file: %s/llms-full.txt\n%s\n" % (
         head, BASE, links)
     how = []
     for i, (kind, value) in enumerate(guide[1:-1], 1):
@@ -975,8 +975,8 @@ def build(out):
         with open(os.path.join(ROOT, "examples", name + ".py"), encoding="utf-8") as f:
             games.append("### %s.py\n\n%s" % (name, md_code(f.read().rstrip())))
     files["llms-full.txt"] = "\n".join(
-        [head, "egame is not pygame: it has its own, much smaller set of names. Use only the names in this text.\n",
-         "Install: `pip install egame`\n", "## How a program is written\n", "\n\n".join(how) + "\n",
+        [head, "nanogame is not pygame: it has its own, much smaller set of names. Use only the names in this text.\n",
+         "Install: `pip install nanogame`\n", "## How a program is written\n", "\n\n".join(how) + "\n",
          md_page("mistakes", made["mistakes"], 2)]
         + [md_page(x, made[x], 2) for x in menu() if x != "mistakes"]
         + ["## Complete games\n", "\n\n".join(games) + "\n"])

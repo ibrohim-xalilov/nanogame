@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "egame"
+name = "nanogame"
 dynamic = ["version"]
 description = "Easy games in Python: a circle, a loop, and you have a game. No dependencies."
 readme = "README.md"
@@ -21,8 +21,12 @@ classifiers = [
     "Topic :: Games/Entertainment",
 ]
 
+[project.urls]
+Homepage = "https://nanogame.xalilov.uz"
+Repository = "https://github.com/ibrohim-xalilov/nanogame"
+
 [tool.hatch.version]
-path = "src/egame/__init__.py"
+path = "src/nanogame/__init__.py"
 
 [tool.hatch.build.targets.sdist]
 include = ["src", "tests", "examples", "NOTICE"]
