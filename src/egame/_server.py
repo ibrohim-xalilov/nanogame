@@ -219,7 +219,9 @@ def _handler(hub):
     return Handler
 
 
-class _Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
+class _Server(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    # Not HTTPServer: it asks the network for the name of this computer, and on macOS that can take
+    # half a minute before the game opens
     daemon_threads = True
     # On Windows SO_REUSEADDR lets two programs share the port
     allow_reuse_address = sys.platform != "win32"

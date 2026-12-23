@@ -13,6 +13,9 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
+
+from egame import _server
 
 GAME = """from egame import *
 ball = circle(100, 100, 20, "%s")
@@ -210,6 +213,13 @@ class Desktop(unittest.TestCase):
         self.assertEqual(self.get("/file/..%2f..%2fx.png"), 404)
         self.assertEqual(self.get("/", host="evil.example"), 403)
         self.assertEqual(self.page(origin="http://evil.example").status, 403)
+
+    def test_starts_without_asking_for_the_name_of_the_computer(self):
+        """The answer comes from the network, and on a Mac it can take half a minute."""
+        hub = _server.Hub(self.folder, lambda m: None)
+        with mock.patch("socket.getfqdn", side_effect=AssertionError("asked for the name")):
+            hub.start()
+        hub.close()
 
     def test_two_games_at_once(self):
         page = self.run_game(GAME % "#ff0000")
